@@ -139,7 +139,7 @@ ListerDialog::ListerDialog(QWidget *parent, const QString &settingsGroup, const 
 	buttonBox2->addStretch();
 	buttonBox2->addWidget(m_closeButton);
 
-	filenameChanged(QString::null); // disable write button initially
+    filenameChanged(QString()); // disable write button initially
 
 	connect(m_filenameEdit, SIGNAL(textChanged(const QString &)), this, SLOT(filenameChanged(const QString &)));
 	connect(m_writeButton, SIGNAL(clicked()), this, SLOT(writeButtonClicked()));
@@ -233,7 +233,7 @@ void ListerDialog::openFile()
 	if (file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
 		QTextStream stream(&file);
-		stream.setCodec(QTextCodec::codecForName("UTF-8"));
+        stream.setEncoding(QStringConverter::Utf8);
 		QString line;
 		while (!stream.atEnd())
 		{
@@ -324,7 +324,7 @@ QString ListerDialog::run(QWidget *parent, const QString &settingsGroup, const Q
 	if (accepted)
 		return dialog.filename();
 
-	return QString::null;
+    return QString();
 }
 
 void ListerDialog::saveSettings()
@@ -421,17 +421,17 @@ QMap<QString, Dict::WordList> ListerDialog::anagramMap()
 QString ListerDialog::writeList(bool alphagrams)
 {
 	if (m_filename.isEmpty())
-		return QString::null;
+        return QString();
 
 	QFile file(m_filename);
 	if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
 	{
 		QMessageBox::critical(this, windowTitleWithAppName(tr("Error writing file")), tr("Could not open %1 for writing.").arg(m_filename));
-		return QString::null;
+        return QString();
 	}
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 
 	QMap<QString, Dict::WordList> map(anagramMap());
 
@@ -571,7 +571,7 @@ void PlayabilityFilter::apply()
 		intermediateList.setSortBy(Dict::WordList::Probability);
 	else
 		intermediateList.setSortBy(Dict::WordList::Playability);
-	qSort(intermediateList);
+    //std::sort(intermediateList);
 
 	Dict::WordList filteredList;
 
@@ -616,15 +616,14 @@ RegexFilter::RegexFilter(ListerDialog *dialog)
 
 void RegexFilter::apply()
 {
-	QRegExp regexp(m_lineEdit->text());
-	regexp.setCaseSensitivity(Qt::CaseInsensitive);
-	
+    QRegularExpression regexp(m_lineEdit->text(), QRegularExpression::CaseInsensitiveOption);
+
 	Dict::WordList filteredList;
 	const Dict::WordList &list = m_dialog->wordList();;
-	Dict::WordList::ConstIterator end = list.end();
+    Dict::WordList::ConstIterator end = list.end();
 
 	for (Dict::WordList::ConstIterator it = list.begin(); it != end; ++it)
-		if (regexp.indexIn((*it).word) >= 0)
+        if (regexp.match((*it).word).hasMatch())
 			filteredList.append(*it);
 
 	m_dialog->setWordList(filteredList);

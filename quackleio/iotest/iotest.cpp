@@ -41,20 +41,20 @@ void testGCGIO()
 
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		cerr << "Could not open gcg" << endl;
+		cerr << "Could not open gcg" << Qt::endl;
 		return;
 	}
 
 	QTextStream in(&file);
 
 	Quackle::Game *game = io.read(in, QuackleIO::Logania::BasicLoad);
-	UVcout << game->history() << endl;
+	UVcout << game->history() << Qt::endl;
 
-	UVcout << "Final scores: " << endl;
+	UVcout << "Final scores: " << Qt::endl;
 	Quackle::PlayerList players = game->currentPosition().endgameAdjustedScores();
 	const Quackle::PlayerList::const_iterator end(players.end());
 	for (Quackle::PlayerList::const_iterator it = players.begin(); it != end; ++it)
-		UVcout << *it << endl;
+		UVcout << *it << Qt::endl;
 
 	file.close();
 
@@ -62,7 +62,7 @@ void testGCGIO()
 
 	if (!outFile.open(QIODevice::WriteOnly | QIODevice::Text))
 	{
-		cerr << "Could not open gcg output file" << endl;
+		cerr << "Could not open gcg output file" << Qt::endl;
 		return;
 	}
 

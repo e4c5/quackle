@@ -128,7 +128,7 @@ void BoardWithQuickEntry::provideHelp()
 
 void BoardWithQuickEntry::processCommand(const QString &command)
 {
-	QStringList items(command.split(" ", QString::SkipEmptyParts));
+    QStringList items(command.split(" ", Qt::SkipEmptyParts));
 	Quackle::Move move(Quackle::Move::createNonmove());
 
 	if (items.size() <= 0)

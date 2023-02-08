@@ -30,3 +30,8 @@ dawginput.raw
 playabilities.raw
 smaller.raw
 DerivedData
+build-quacker-Desktop_Qt_6_2_4_GCC_64bit-Debug/
+build-quackleio-Desktop_Qt_6_2_4_GCC_64bit-Debug/
+quacker/quacker.pro.user
+quackle.pro.user
+quackleio/quackleio.pro.user

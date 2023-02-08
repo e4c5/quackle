@@ -1128,7 +1128,7 @@ void TopLevel::chooseLogfile()
 
 	fileDialog->setDirectory(userSpecifiedLogfile().isEmpty()? QDir::currentPath() : QFileInfo(userSpecifiedLogfile()).absolutePath());
 	fileDialog->setFileMode(QFileDialog::AnyFile);
-	fileDialog->setConfirmOverwrite(false);
+    //fileDialog->setConfirmOverwrite(false);
 
 	if (fileDialog->exec())
 	{
@@ -1315,7 +1315,7 @@ void TopLevel::reportAs(Quackle::ComputerPlayer *player)
 		Quackle::ComputerPlayer *clone = player->clone();
 
 		QTextStream stream(&file);
-		stream.setCodec(QTextCodec::codecForName("UTF-8"));
+        stream.setEncoding(QStringConverter::Utf8);
 		QuackleIO::StreamingReporter::reportGame(*m_game, clone, stream);
 		delete clone;
 	}
@@ -2074,7 +2074,7 @@ void TopLevel::writeAsciiToFile(const QString &text, const QString &filename)
 	}
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 	stream << text << "\n";
 
 	file.close();
@@ -2100,7 +2100,7 @@ void TopLevel::print()
 	}
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 	//stream << printer.html() << "\n";
 
 	file.close();
@@ -2133,7 +2133,7 @@ void TopLevel::about()
 	if (file)
 	{
 		QTextStream strm(file);
-		strm.setCodec("UTF-8");
+        strm.setEncoding(QStringConverter::Utf8);
 		QString line = strm.readLine();
 		while (!line.isNull())
 		{

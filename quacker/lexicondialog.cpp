@@ -217,7 +217,7 @@ void LexiconDialog::addWordsFromTextFile(const QString &textFile)
 		return;
 
 	QTextStream stream(&file);
-	stream.setCodec("UTF-8");
+    stream.setEncoding(QStringConverter::Utf8);
 	QString word;
 	while (!stream.atEnd())
 	{

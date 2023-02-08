@@ -106,7 +106,7 @@ void BagDisplay::showTiles(const Quackle::LongLetterString &tiles)
 			line += sanitizedQString;
 		}
 
-		const int lineWidth = metrics.width(line);
+        const int lineWidth = metrics.horizontalAdvance(line);
 		if (lineWidth > maxLineWidth)
 			maxLineWidth = lineWidth;
 

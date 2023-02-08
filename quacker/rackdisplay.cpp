@@ -241,7 +241,7 @@ GraphicalRack::mousePressEvent (QMouseEvent* event)
     if (!child)
         return;
 
-    QPixmap pixmap = *(child->pixmap());
+    QPixmap pixmap = child->pixmap().copy();
 
     QByteArray itemData;
     QDataStream dataStream (&itemData, QIODevice::WriteOnly);
@@ -267,7 +267,7 @@ GraphicalRack::mousePressEvent (QMouseEvent* event)
 
     child->setPixmap (tempPixmap);
 
-    if (drag->start (Qt::CopyAction | Qt::MoveAction) == Qt::MoveAction) {
+    if (drag->exec (Qt::CopyAction | Qt::MoveAction) == Qt::MoveAction) {
         child->close();
     }
     else {

@@ -31,27 +31,27 @@ Move::Move()
 {
 }
 
-bool operator==(const Move &move1, const Move &move2)
+bool Move::operator==(const Move &move2) const
 {
 	bool ret = false;
 
-	if (move1.action == move2.action && move1.scoreAddition() == move2.scoreAddition())
+    if (action == move2.action && scoreAddition() == move2.scoreAddition())
 	{
-		switch (move1.action)
+        switch (action)
 		{
 			case Quackle::Move::Place:
 			case Quackle::Move::PlaceError:
-				ret = (move1.horizontal == move2.horizontal && move1.startrow == move2.startrow && move1.startcol == move2.startcol && move1.tiles() == move2.tiles() && move1.isChallengedPhoney() == move2.isChallengedPhoney());
+                ret = (horizontal == move2.horizontal && startrow == move2.startrow && startcol == move2.startcol && tiles() == move2.tiles() && isChallengedPhoney() == move2.isChallengedPhoney());
 				break;
 
 			case Quackle::Move::UnusedTilesBonus:
 			case Quackle::Move::UnusedTilesBonusError:
 			case Quackle::Move::Exchange:
-				ret = (Quackle::String::alphabetize(move1.tiles()) == Quackle::String::alphabetize(move2.tiles()));
+                ret = (Quackle::String::alphabetize(tiles()) == Quackle::String::alphabetize(move2.tiles()));
 				break;
 
 			case Quackle::Move::BlindExchange:
-				ret = (move1.tiles().length() == move2.tiles().length());
+                ret = (tiles().length() == move2.tiles().length());
 				break;
 
 			case Quackle::Move::Pass:

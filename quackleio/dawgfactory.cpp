@@ -116,10 +116,10 @@ void DawgFactory::generate()
 				{
 					if (!m_nodelist[(*jt)]->deleted)
 					{
-						// cout << "Comparing " << (*it) << " and " << (*jt) << endl;
+						// cout << "Comparing " << (*it) << " and " << (*jt) << Qt::endl;
 						if (m_nodelist[(*it)]->equals(m_nodelist[(*jt)][0]))
 						{
-							//cout << "Hey! " << (*it) << " == " << (*jt) << endl;
+							//cout << "Hey! " << (*it) << " == " << (*jt) << Qt::endl;
 							// ones[l].erase(jt);
 							m_nodelist[(*jt)]->deleted = true;
 							m_nodelist[(*jt)]->cloneof = m_nodelist[(*it)];
@@ -157,7 +157,7 @@ void DawgFactory::writeIndex(const string &filename)
 	}
 
 	for (unsigned int i = 0; i < m_nodelist.size(); i++) {
-		//cout << m_nodelist[i]->c << " " << m_nodelist[i]->pointer << " " << m_nodelist[i]->t << " " << m_nodelist[i]->lastchild << endl;
+		//cout << m_nodelist[i]->c << " " << m_nodelist[i]->pointer << " " << m_nodelist[i]->t << " " << m_nodelist[i]->lastchild << Qt::endl;
 		Node* n = m_nodelist[i];
 		unsigned int p;
 		if (m_nodelist[i]->deleted)
@@ -217,13 +217,13 @@ void DawgFactory::Node::print(vector< Node* > &nodelist)
 
 	if (!deleted)
 	{
-		//cout << "  Setting pointer to " << nodelist.size() << " before I push_back the children." << endl;
+		//cout << "  Setting pointer to " << nodelist.size() << " before I push_back the children." << Qt::endl;
 		pointer = nodelist.size();
 	}
 	else
 	{
 		pointer = cloneof->pointer;
-		//cout << "  Setting pointer to clone's (" << pointer << ") and not pushing anything." << endl;
+		//cout << "  Setting pointer to clone's (" << pointer << ") and not pushing anything." << Qt::endl;
 	}
 
 	if (!deleted)
@@ -259,7 +259,7 @@ bool DawgFactory::Node::pushWord(const Quackle::LetterString &word, bool inSmall
 		Quackle::LetterString rest = word.substr(1, word.length() - 1);
 		int index = -1;
  
-		// cout << "first: " << first << ", rest: " << rest << endl;
+		// cout << "first: " << first << ", rest: " << rest << Qt::endl;
 
 		for (unsigned int i = 0; i < children.size(); i++) {
 			if (children[i].c == first) {

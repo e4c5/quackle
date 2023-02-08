@@ -130,6 +130,10 @@ public:
 	static Move createPassMove();
 	static Move createNonmove();
 
+    // we gotta overload so plays with diff equity
+    // are equal
+    bool operator==(const Quackle::Move &move2) const;
+
 private:
 	LetterString m_tiles;
 	LetterString m_prettyTiles;
@@ -223,9 +227,6 @@ inline bool Move::isAlreadyOnBoard(Letter letter)
 
 }
 
-// we gotta overload so plays with diff equity 
-// are equal
-bool operator==(const Quackle::Move &move1, const Quackle::Move &move2);
 
 UVOStream& operator<<(UVOStream& o, const Quackle::Move& m);
 UVOStream& operator<<(UVOStream& o, const Quackle::MoveList& moves);

@@ -33,25 +33,25 @@ bool FlexibleAlphabetParameters::load(const QString &filename)
 
 	if (!file.exists())
 	{
-		UVcout << "alphabet parameters do not exist: " << QuackleIO::Util::qstringToString(filename) << endl;
+		UVcout << "alphabet parameters do not exist: " << QuackleIO::Util::qstringToString(filename) << Qt::endl;
 		return false;
 	}
 
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		UVcout << "Could not open " << QuackleIO::Util::qstringToString(filename) << endl;
+		UVcout << "Could not open " << QuackleIO::Util::qstringToString(filename) << Qt::endl;
 		return false;
 	}
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 
 	QString line;
 	Quackle::Letter letter = QUACKLE_FIRST_LETTER;
 	while (!stream.atEnd())
 	{
 		line = stream.readLine().simplified();
-		QStringList strings = line.split(QRegExp("\\s+"));
+        QStringList strings = line.split(QRegularExpression("\\s+"));
 
 		if (line.startsWith("#"))
 			continue;
@@ -119,7 +119,7 @@ bool FlexibleAlphabetParameters::load(const QString &filename)
 			setLetterParameter(letter, Quackle::LetterParameter(letter, textUV, blankTextUV, score, count, isVowel));
 			++letter;
 
-			//UVcout << "New letter " << textUV << " [" << (int)letter << "]" << endl;
+			//UVcout << "New letter " << textUV << " [" << (int)letter << "]" << Qt::endl;
 		}
 	}
 

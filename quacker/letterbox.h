@@ -23,6 +23,7 @@
 #include <QValidator>
 #include <QTextEdit>
 #include <QTime>
+#include <QElapsedTimer>
 
 #include <quackleio/dict.h>
 
@@ -143,7 +144,7 @@ protected slots:
 	void mistakeDetector(const QString &text);
 	void timeout();
 
-	void setCaption(const QString &text = QString::null);
+    void setCaption(const QString &text = QString());
 	void setModified(bool modified);
 
 protected:
@@ -204,8 +205,8 @@ private:
 	ListerDialog *m_listerDialog;
 
 	QTimer *m_timer;
-	QTime m_time;
-	QTime m_pauseTime;
+    QElapsedTimer m_time;
+    QElapsedTimer m_pauseTime;
 	int m_pauseMs;
 	int m_keystrokes;
 

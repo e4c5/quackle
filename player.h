@@ -84,6 +84,12 @@ public:
 	void loadInformationFromString(const UVString &info);
 	static Player makePlayerFromString(const UVString &info);
 
+    inline bool operator==(const Quackle::Player &player2) const
+    {
+        return id() == player2.id();
+    }
+
+
 private:
 	UVString m_name;
 	UVString m_abbreviatedName;
@@ -106,10 +112,6 @@ inline bool operator<(const Quackle::Player &player1, const Quackle::Player &pla
 
 }
 
-inline bool operator==(const Quackle::Player &player1, const Quackle::Player &player2)
-{
-	return player1.id() == player2.id();
-}
 
 UVOStream &operator<<(UVOStream &o, const Quackle::Player &player);
 

@@ -15,7 +15,7 @@ CONFIG += release
 #qmake messes up resulting Visual Studio project files.
 CONFIG -= debug
 
-CONFIG += c++14
+CONFIG += c++17
 
 debug {
   OBJECTS_DIR = obj/debug
@@ -24,7 +24,7 @@ debug {
 
 release {
   OBJECTS_DIR = obj/release
-  QMAKE_LIBDIR += ../lib/release ../quackleio/lib/release
+  QMAKE_LIBDIR += /workspaces/C/quackle/build-quackleio-Desktop_Qt_6_2_4_GCC_64bit-Debug/lib/release  /workspaces/C/build-quackle-Desktop_Qt_6_2_4_GCC_64bit-Debug/lib/release
 }
 
 win32:!win32-g++ {

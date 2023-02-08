@@ -232,7 +232,7 @@ void Letterbox::loadFile()
 
 	QTextStream stream(&file);
 	QString line;
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 
 	m_initializationChuu = true;
 
@@ -358,7 +358,7 @@ ClueResult Letterbox::parseComment(const QString &comment)
 	if (comment.isEmpty())
 		return ClueResult();
 
-	QStringList items = comment.split(" ", QString::SkipEmptyParts);
+    QStringList items = comment.split(" ", Qt::SkipEmptyParts);
 
 	ClueResult ret;
 		
@@ -518,7 +518,7 @@ void Letterbox::outputResults()
 	}    
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 
 	if (m_numberIterator < m_clueResults.count())
 		stream << "\" Resume: " << m_numberIterator << "\n";
@@ -555,7 +555,7 @@ void Letterbox::outputResults()
 		}    
 
 		QTextStream stream(&missesFile);
-		stream.setCodec(QTextCodec::codecForName("UTF-8"));
+        stream.setEncoding(QStringConverter::Utf8);
 
     	for (ClueResultList::iterator it = m_clueResults.begin(); it != m_clueResults.end(); ++it)
 		{
@@ -658,7 +658,7 @@ QString Letterbox::arrangeLettersForUser(const QString &word)
 Clue Letterbox::clueFor(const QString &word)
 {
 	if (word.isNull())
-		return Clue(QString::null);
+        return Clue(QString());
 
 	if (LetterboxSettings::self()->mathMode)
 		return mathClue(word);
@@ -921,7 +921,7 @@ void Letterbox::print()
 	setModified(wasModified);
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 	stream << printer.html() << "\n";
 
 	file.close();
@@ -952,7 +952,7 @@ void Letterbox::printStudy()
 	jumpTo(m_clueResults.size() - 1);
 
 	QTextStream stream(&file);
-	stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream.setEncoding(QStringConverter::Utf8);
 	stream << generateStudySheet(m_answers.begin(), m_answers.end()) << "\n";
 
 	file.close();
@@ -1266,7 +1266,7 @@ void HTMLRepresentation::setWords(Dict::WordListList::ConstIterator start, Dict:
 QString HTMLRepresentation::htmlForWordList(const Dict::WordList &wordList)
 {
 	if (wordList.isEmpty())
-		return QString::null;
+        return QString();
 
 	QString html = QString("<center><table border=1 cellspacing=%1 cellpadding=%2>").arg(m_tableSpacing).arg(m_tablePadding);
 

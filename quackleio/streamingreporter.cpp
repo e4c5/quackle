@@ -40,8 +40,8 @@ void StreamingReporter::reportGame(const Quackle::Game &game, Quackle::ComputerP
 		UVString subreport;
 		Quackle::Reporter::reportPosition((*it), computerPlayer, &subreport);
 
-		// endl flushes the stream, which we want
-		stream << Util::uvStringToQString(subreport) << endl;
+        // Qt::endl flushes the stream, which we want
+        stream << Util::uvStringToQString(subreport) << Qt::endl;
 	}
 
 	UVString stats;
