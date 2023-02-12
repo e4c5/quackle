@@ -571,7 +571,7 @@ void PlayabilityFilter::apply()
 		intermediateList.setSortBy(Dict::WordList::Probability);
 	else
 		intermediateList.setSortBy(Dict::WordList::Playability);
-    //std::sort(intermediateList);
+    std::sort(intermediateList.begin(), intermediateList.end());
 
 	Dict::WordList filteredList;
 

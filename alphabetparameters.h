@@ -313,7 +313,7 @@ inline Letter AlphabetParameters::lastLetter() const
 
 inline const LetterParameter& AlphabetParameters::letterParameter(Letter letter) const
 {
-        assert(letter < m_alphabet.size());
+    assert(letter < m_alphabet.size());
 	return m_alphabet[letter];
 }
 

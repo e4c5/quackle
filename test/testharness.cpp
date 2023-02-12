@@ -686,8 +686,8 @@ void TestHarness::selfPlayGame(unsigned int gameNumber, bool reports, bool playa
 
 	UVcout << "NEW GAME (#" << gameNumber << ")" << endl;
 
-	QTime time;
-	time.start();
+    QElapsedTimer time;
+    time.start();
 
 	const int playahead = 50;
 	int i;
@@ -783,7 +783,7 @@ void TestHarness::selfPlayGame(unsigned int gameNumber, bool reports, bool playa
 	}
 	QTextStream outReport(&outFileReport);
 	outReport << QuackleIO::Util::uvStringToQString(report);
-	outReport << "Game played in " << secondsElapsed << " seconds." << endl;
+    outReport << "Game played in " << secondsElapsed << " seconds." << "\n";
 
 	outFile.close();
 	outFileReport.close();

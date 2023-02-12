@@ -33,13 +33,13 @@ bool FlexibleAlphabetParameters::load(const QString &filename)
 
 	if (!file.exists())
 	{
-		UVcout << "alphabet parameters do not exist: " << QuackleIO::Util::qstringToString(filename) << Qt::endl;
+        UVcout << "alphabet parameters do not exist: (" << QuackleIO::Util::qstringToString(filename) << ")\n";
 		return false;
 	}
 
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		UVcout << "Could not open " << QuackleIO::Util::qstringToString(filename) << Qt::endl;
+        UVcout << "Could not open " << QuackleIO::Util::qstringToString(filename) << "\n";
 		return false;
 	}
 

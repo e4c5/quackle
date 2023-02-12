@@ -24,11 +24,12 @@
 
 #include "testharness.h"
 #include "trademarkedboards.h"
+#include <iostream>
 
 int main(int argc, char **argv)
 {
 	QCoreApplication a(argc, argv);
-
+    std::cout << "WTF" << std::endl;
 	TestHarness harness;
 	harness.executeFromArguments();
 

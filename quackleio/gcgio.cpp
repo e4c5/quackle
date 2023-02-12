@@ -36,7 +36,7 @@ Quackle::Game *GCGIO::read(const QString &filename, int flags)
 
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		UVcerr << "Could not open gcg " << QuackleIO::Util::qstringToString(filename) << Qt::endl;
+        UVcerr << "Could not open gcg " << QuackleIO::Util::qstringToString(filename) << "\n";
 		return new Quackle::Game;
 	}
 
@@ -77,7 +77,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player abbreviation in #player" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player abbreviation in #player" << "\n";
 					return ret;
 				}
 
@@ -86,7 +86,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player name in #player" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player name in #player" << "\n";
 					return ret;
 				}
 
@@ -112,7 +112,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no rack in #rack" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no rack in #rack" << "\n";
 					return ret;
 				}
 
@@ -148,7 +148,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 			if (strings.isEmpty())
 			{
-				UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << Qt::endl;
+                UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
 				return ret;
 			}
 
@@ -169,7 +169,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 			if (strings.isEmpty())
 			{
-				UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << Qt::endl;
+                UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
 				return ret;
 			}
 
@@ -209,7 +209,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
 					return ret;
 				}
 			}
@@ -219,7 +219,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
 					return ret;
 				}
 
@@ -235,7 +235,7 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
-					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << Qt::endl;
+                    UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
 					return ret;
 				}
 
