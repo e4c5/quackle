@@ -493,11 +493,7 @@ void GetOpt::addOption( char s, const QString &l, QString *v )
 	Option opt( OArg1, s, l );
 	opt.stringValue = v;
 	addOption( opt );
-<<<<<<< HEAD
-    *v = QString();
-=======
 	*v = QString();
->>>>>>> master
 }
 
 /**
@@ -552,11 +548,7 @@ opt.parse();
  */
 void GetOpt::addRepeatableOption( char s, QStringList *v )
 {
-<<<<<<< HEAD
-    Option opt( ORepeat, s, QString() );
-=======
 	Option opt( ORepeat, s, QString() );
->>>>>>> master
 	opt.listValue = v;
 	addOption( opt );
 	*v = QStringList();
@@ -607,11 +599,7 @@ void GetOpt::addOptionalOption( char s, const QString &l,
 	opt.stringValue = v;
 	opt.def = def;
 	addOption( opt );
-<<<<<<< HEAD
-    *v = QString();
-=======
 	*v = QString();
->>>>>>> master
 }
 
 /**
@@ -646,11 +634,7 @@ void GetOpt::addArgument( const QString &name, QString *v )
 	opt.stringValue = v;
 	reqArg = opt;
 	++numReqArgs;
-<<<<<<< HEAD
-    *v = QString();
-=======
 	*v = QString();
->>>>>>> master
 }
 
 /**
@@ -664,11 +648,7 @@ void GetOpt::addOptionalArgument( const QString &name, QString *v )
 	opt.stringValue = v;
 	optArg = opt;
 	++numOptArgs;
-<<<<<<< HEAD
-    *v = QString();
-=======
 	*v = QString();
->>>>>>> master
 }
 
 /**

@@ -17,7 +17,7 @@ MOC_DIR = moc
 
 # enable/disable debug symbols
 #CONFIG += debug staticlib
-CONFIG += release staticlib c++17
+CONFIG += debug staticlib c++17
 CONFIG -= x11
 
 !msvc {

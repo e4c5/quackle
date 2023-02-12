@@ -217,13 +217,8 @@ void DawgFactory::Node::print(vector< Node* > &nodelist)
 
 	if (!deleted)
 	{
-<<<<<<< HEAD
-		//cout << "  Setting pointer to " << nodelist.size() << " before I push_back the children." << Qt::endl;
-		pointer = nodelist.size();
-=======
 		//cout << "  Setting pointer to " << nodelist.size() << " before I push_back the children." << endl;
 		pointer = (int)nodelist.size();
->>>>>>> master
 	}
 	else
 	{

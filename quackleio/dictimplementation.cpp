@@ -77,12 +77,7 @@ Dict::WordList QuackleIO::DictImplementation::query(const QString &query, int fl
 		ret.setSortBy(Dict::WordList::Alphabetical);
 	}
 
-<<<<<<< HEAD
-    //std::sort(ret);
-=======
 	std::sort(ret.begin(), ret.end());
->>>>>>> master
-
 	return ret;
 }
 
