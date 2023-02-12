@@ -1,6 +1,6 @@
 /*
  *  Quackle -- Crossword game artificial intelligence and analysis tool
- *  Copyright (C) 2005-2014 Jason Katz-Brown and John O'Laughlin.
+ *  Copyright (C) 2005-2019 Jason Katz-Brown, John O'Laughlin, and John Fultz.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -40,8 +40,13 @@ void StreamingReporter::reportGame(const Quackle::Game &game, Quackle::ComputerP
 		UVString subreport;
 		Quackle::Reporter::reportPosition((*it), computerPlayer, &subreport);
 
+<<<<<<< HEAD
         // Qt::endl flushes the stream, which we want
         stream << Util::uvStringToQString(subreport) << Qt::endl;
+=======
+		// endl flushes the stream, which we want
+		stream << Util::uvStringToQString(subreport) << m_endl;
+>>>>>>> master
 	}
 
 	UVString stats;

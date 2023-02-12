@@ -1,6 +1,6 @@
 /*
  *  Quackle -- Crossword game artificial intelligence and analysis tool
- *  Copyright (C) 2005-2014 Jason Katz-Brown and John O'Laughlin.
+ *  Copyright (C) 2005-2019 Jason Katz-Brown, John O'Laughlin, and John Fultz.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -36,7 +36,11 @@ Quackle::Game *GCGIO::read(const QString &filename, int flags)
 
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
+<<<<<<< HEAD
         UVcerr << "Could not open gcg " << QuackleIO::Util::qstringToString(filename) << "\n";
+=======
+		UVcerr << "Could not open gcg " << QuackleIO::Util::qstringToString(filename) << m_endl;
+>>>>>>> master
 		return new Quackle::Game;
 	}
 
@@ -64,7 +68,15 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 	while (!stream.atEnd())
 	{
 		line = stream.readLine();
+<<<<<<< HEAD
         QStringList strings = line.split(QRegularExpression("\\s+"), Qt::SkipEmptyParts);
+=======
+#if (QT_VERSION >= QT_VERSION_CHECK(5, 14, 0))
+		QStringList strings = line.split(QRegExp("\\s+"), Qt::SkipEmptyParts);
+#else
+		QStringList strings = line.split(QRegExp("\\s+"), QString::SkipEmptyParts);
+#endif
+>>>>>>> master
 
 		if (line.startsWith("#"))
 		{
@@ -77,7 +89,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player abbreviation in #player" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player abbreviation in #player" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 
@@ -86,7 +102,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player name in #player" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no player name in #player" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 
@@ -112,7 +132,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no rack in #rack" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": no rack in #rack" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 
@@ -148,7 +172,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 			if (strings.isEmpty())
 			{
+<<<<<<< HEAD
                 UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
+=======
+				UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << m_endl;
+>>>>>>> master
 				return ret;
 			}
 
@@ -169,7 +197,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 			if (strings.isEmpty())
 			{
+<<<<<<< HEAD
                 UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
+=======
+				UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << m_endl;
+>>>>>>> master
 				return ret;
 			}
 
@@ -209,7 +241,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 			}
@@ -219,7 +255,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 
@@ -235,7 +275,11 @@ Quackle::Game *GCGIO::read(QTextStream &stream, int flags)
 
 				if (strings.isEmpty())
 				{
+<<<<<<< HEAD
                     UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << "\n";
+=======
+					UVcerr << "GCG error reading " << Util::qstringToString(line) << ": incomplete move" << m_endl;
+>>>>>>> master
 					return ret;
 				}
 
@@ -329,6 +373,7 @@ bool GCGIO::canRead(QTextStream &stream) const
 void GCGIO::write(const Quackle::Game &game, QTextStream &stream)
 {
 	Quackle::PlayerList players = game.players();
+<<<<<<< HEAD
     stream.setEncoding(QStringConverter::Utf8);
 	for (Quackle::PlayerList::iterator it = players.begin(); it != players.end(); ++it)
 	{
@@ -340,6 +385,20 @@ void GCGIO::write(const Quackle::Game &game, QTextStream &stream)
 
 	if (!game.description().empty())
 		stream << "#description " << Util::uvStringToQString(game.description()) << Qt::endl;
+=======
+    stream.setCodec(QTextCodec::codecForName("UTF-8"));
+    stream << "#character-encoding UTF-8" << m_endl;
+	for (Quackle::PlayerList::iterator it = players.begin(); it != players.end(); ++it)
+	{
+		stream << "#player" << (*it).id() + 1 << " " << Util::uvStringToQString((*it).abbreviatedName()) << " " << Util::uvStringToQString((*it).name()) << m_endl;
+	}
+
+	if (!game.title().empty())
+		stream << "#title " << Util::uvStringToQString(game.title()) << m_endl;
+
+	if (!game.description().empty())
+		stream << "#description " << Util::uvStringToQString(game.description()) << m_endl;
+>>>>>>> master
 
 	const Quackle::PositionList::const_iterator end(game.history().end());
 	for (Quackle::PositionList::const_iterator it = game.history().begin(); it != end; ++it)
@@ -364,11 +423,19 @@ void GCGIO::write(const Quackle::Game &game, QTextStream &stream)
 			QString rackString = Util::letterStringToQString((*it).currentPlayer().rack().alphaTiles());
 			if (move.action == Quackle::Move::UnusedTilesBonusError)
 				rackString = QString();
+<<<<<<< HEAD
 			stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << rackString << " " << Util::uvStringToQString(move.toString()) << " +" << outputScore << " " << outputScore + (*it).currentPlayer().score() << Qt::endl;
 
 			if (move.isChallengedPhoney())
 			{
 				stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << rackString << " --  -" << outputScore << " " << move.effectiveScore() + (*it).currentPlayer().score() << Qt::endl;
+=======
+			stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << rackString << " " << Util::uvStringToQString(move.toString()) << " +" << outputScore << " " << outputScore + (*it).currentPlayer().score() << m_endl;
+
+			if (move.isChallengedPhoney())
+			{
+				stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << rackString << " --  -" << outputScore << " " << move.effectiveScore() + (*it).currentPlayer().score() << m_endl;
+>>>>>>> master
 			}
 
 			if (outputScoreAddition != 0)
@@ -392,19 +459,31 @@ void GCGIO::write(const Quackle::Game &game, QTextStream &stream)
 					}
 				}
 
+<<<<<<< HEAD
 				stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << nextRack << " (challenge) " << ((outputScoreAddition > 0)? "+" : "") << outputScoreAddition << " " << (outputScoreAddition + outputScore + (*it).currentPlayer().score()) << Qt::endl;
+=======
+				stream << ">" << Util::uvStringToQString((*it).currentPlayer().abbreviatedName()) << ": " << nextRack << " (challenge) " << ((outputScoreAddition > 0)? "+" : "") << outputScoreAddition << " " << (outputScoreAddition + outputScore + (*it).currentPlayer().score()) << m_endl;
+>>>>>>> master
 			}
 		}
 
 		if (!(*it).explanatoryNote().empty())
+<<<<<<< HEAD
 			stream << "#note " << Util::uvStringToQString((*it).explanatoryNote()) << Qt::endl;
+=======
+			stream << "#note " << Util::uvStringToQString((*it).explanatoryNote()) << m_endl;
+>>>>>>> master
 	}
 
 	const Quackle::GamePosition &lastPosition = game.history().lastPosition();
 
 	if (!lastPosition.gameOver())
 	{
+<<<<<<< HEAD
 		stream << "#rack" << lastPosition.currentPlayer().id() + 1 << " " << Util::letterStringToQString(lastPosition.currentPlayer().rack().alphaTiles()) << Qt::endl;
+=======
+		stream << "#rack" << lastPosition.currentPlayer().id() + 1 << " " << Util::letterStringToQString(lastPosition.currentPlayer().rack().alphaTiles()) << m_endl;
+>>>>>>> master
 	}
 }
 

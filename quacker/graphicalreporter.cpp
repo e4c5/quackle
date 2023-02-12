@@ -1,6 +1,6 @@
 /*
  *  Quackle -- Crossword game artificial intelligence and analysis tool
- *  Copyright (C) 2005-2014 Jason Katz-Brown and John O'Laughlin.
+ *  Copyright (C) 2005-2019 Jason Katz-Brown, John O'Laughlin, and John Fultz.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -94,27 +94,27 @@ void GraphicalReporter::reportPosition(const Quackle::GamePosition &position, Qu
 
 			if (image.save(filename, "PNG"))
 			{
-                m_indexStream << QString("<a href=\"%1\">%2</a>").arg(filebasename).arg(title) << Qt::endl;
+				m_indexStream << QString("<a href=\"%1\">%2</a>").arg(filebasename).arg(title) << m_endl;
 			}
 			else
 			{
 				QMessageBox::critical(0, GraphicalBoard::tr("Error Writing File - Quacker"), GraphicalBoard::tr("Could not write image %1.").arg(filename));        
 			}
 
-            m_indexStream << "<p><img src=\"" << filebasename << "\"></p>" << Qt::endl;
+			m_indexStream << "<p><img src=\"" << filebasename << "\"></p>" << m_endl;
 		}
 		else
 		{
 			m_indexStream << title;
 
 			const int boardTileSize = position.gameOver()? 45 : 25;
-            m_indexStream << QuackleIO::Util::sanitizeUserVisibleLetterString(QuackleIO::Util::uvStringToQString(position.board().htmlBoard(boardTileSize))) << Qt::endl;
+			m_indexStream << QuackleIO::Util::sanitizeUserVisibleLetterString(QuackleIO::Util::uvStringToQString(position.board().htmlBoard(boardTileSize))) << m_endl;
 		}
 	}
 
 	const Quackle::PlayerList players(position.endgameAdjustedScores());
 
-    m_indexStream << "<table cellspacing=6>" << Qt::endl;
+	m_indexStream << "<table cellspacing=6>" << m_endl;
 	for (Quackle::PlayerList::const_iterator it = players.begin(); it != players.end(); ++it)
 	{
 		m_indexStream << "<tr>";
@@ -131,9 +131,9 @@ void GraphicalReporter::reportPosition(const Quackle::GamePosition &position, Qu
 		<< "<td>" << QuackleIO::Util::sanitizeUserVisibleLetterString(QuackleIO::Util::uvStringToQString((*it).rack().toString())) << "</td>"
 		<< "<td>" << (*it).score() << "</td>"
 		<< "</tr>"
-        << Qt::endl;
+		<< m_endl;
 	}
-    m_indexStream << "</table>" << Qt::endl;
+	m_indexStream << "</table>" << m_endl;
 
 	if (computerPlayer && !position.gameOver())
 	{
@@ -153,7 +153,7 @@ void GraphicalReporter::reportPosition(const Quackle::GamePosition &position, Qu
 			moves.push_back(position.committedMove());
 		}
 
-        m_indexStream << "<ol>" << Qt::endl;
+		m_indexStream << "<ol>" << m_endl;
 		for (Quackle::MoveList::const_iterator it = moves.begin(); it != moves.end(); ++it)
 		{
 			QString item;
@@ -203,9 +203,9 @@ void GraphicalReporter::reportPosition(const Quackle::GamePosition &position, Qu
 				item += QString(" &nbsp;&larr;");
 
 			if (!item.isEmpty())
-                m_indexStream << "<li>" << item << "</li>" << Qt::endl;
+				m_indexStream << "<li>" << item << "</li>" << m_endl;
 		}
-        m_indexStream << "</ol>" << Qt::endl;
+		m_indexStream << "</ol>" << m_endl;
 	}
 
 	m_indexStream << "\n\n";

@@ -1,10 +1,10 @@
 /*
  *  Quackle -- Crossword game artificial intelligence and analysis tool
- *  Copyright (C) 2005-2006 Jason Katz-Brown and John O'Laughlin.
+ *  Copyright (C) 2005-2019 Jason Katz-Brown, John O'Laughlin, and John Fultz.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free Software Foundation; either version 3 of the License, or
  *  (at your option) any later version.
  *
  *  This program is distributed in the hope that it will be useful,
@@ -13,9 +13,7 @@
  *  GNU General Public License for more details.
  *
  *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- *  02110-1301  USA
+ *  along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
 #ifndef QUACKLE_GAME_H
@@ -298,7 +296,7 @@ public:
 	// the move made will
 	// be set to the proper UnusedTilesBonus move.
 	// The score of the bonus is *not* added to score of current player,
-	// therefor this method is quite misnamed.
+	// therefore this method is quite misnamed.
 	void adjustScoresToFinishGame();
 
 	// this is a little special: don't subtract score of bonus from
@@ -453,22 +451,22 @@ protected:
 inline const Player &GamePosition::currentPlayer() const
 {
 	return *m_currentPlayer;
-};
+}
 
 inline Player &GamePosition::currentPlayer()
 {
 	return *m_currentPlayer;
-};
+}
 
 inline const Player &GamePosition::playerOnTurn() const
 {
 	return *m_playerOnTurn;
-};
+}
 
 inline Player &GamePosition::playerOnTurn()
 {
 	return *m_playerOnTurn;
-};
+}
 
 inline const MoveList &GamePosition::moves() const
 {
@@ -826,7 +824,7 @@ public:
 	// If the game is over, does nothing.
 	void commitCandidate(bool maintainBoard = true);
 
-	// convience to set move as candidate and then commit the candidate
+	// convenience to set move as candidate and then commit the candidate
 	void commitMove(const Move &move);
 
 	const UVString &description() const;

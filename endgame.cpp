@@ -1,6 +1,6 @@
 /*
  *  Quackle -- Crossword game artificial intelligence and analysis tool
- *  Copyright (C) 2005-2014 Jason Katz-Brown and John O'Laughlin.
+ *  Copyright (C) 2005-2019 Jason Katz-Brown, John O'Laughlin, and John Fultz.
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -185,7 +185,7 @@ double Endgame::disappoint(EndgameMove &hope, double bestPessimistic)
 	m_endgameGame.commitCandidate(true);
 	
 	const int startPlayerId = m_endgameGame.currentPosition().currentPlayer().id();
-	const int numberOfPlayers = m_originalGame.currentPosition().players().size();
+	const size_t numberOfPlayers = m_originalGame.currentPosition().players().size();
 
 	int initialPlayNumber;
 	unsigned int nestedness = m_originalGame.currentPosition().nestedness();
@@ -216,8 +216,8 @@ double Endgame::disappoint(EndgameMove &hope, double bestPessimistic)
 		m_endgameGame.setCandidate(hope.move);
 		m_endgameGame.commitCandidate(true);
 
-		int levelNumber = 1;
-		int playerNumber = 1;
+		size_t levelNumber = 1;
+		size_t playerNumber = 1;
 
 		while (!m_endgameGame.currentPosition().gameOver())
 		{
@@ -283,7 +283,7 @@ Move Endgame::solve(int /* nestedness */)
 	setIncludedMoves(currentPosition().moves());
 
 	const int startPlayerId = m_originalGame.currentPosition().currentPlayer().id();
-	const int numberOfPlayers = m_originalGame.currentPosition().players().size();
+	const size_t numberOfPlayers = m_originalGame.currentPosition().players().size();
 
 	double bestPessimistic = -1000;
 	EndgameMove bestPessMove(Move::createNonmove());
@@ -304,8 +304,8 @@ Move Endgame::solve(int /* nestedness */)
 		
 		double beforeSpread = m_endgameGame.currentPosition().spread(startPlayerId);
 		
-		int levelNumber = 1;
-		int playerNumber = 1;
+		size_t levelNumber = 1;
+		size_t playerNumber = 1;
 
 		while (!m_endgameGame.currentPosition().gameOver())
 		{
@@ -404,12 +404,12 @@ Move Endgame::solve(int /* nestedness */)
 void Endgame::reallyPlayOut(Move &chosenMove, int nestedness)
 {
 	const int startPlayerId = m_originalGame.currentPosition().currentPlayer().id();
-	const int numberOfPlayers = m_originalGame.currentPosition().players().size();
+	const size_t numberOfPlayers = m_originalGame.currentPosition().players().size();
 
 	Game playoutGame = m_originalGame;
 		
-	int levelNumber = 1;
-	int playerNumber = 1;
+	size_t levelNumber = 1;
+	size_t playerNumber = 1;
 
 	double beforeSpread = playoutGame.currentPosition().spread(startPlayerId);
 
@@ -481,14 +481,14 @@ MoveList Endgame::moves(unsigned int nmoves)
 	MoveList playout;
 	MoveList ret;
 
-	unsigned int maxPlayedOut = nmoves;
+	size_t maxPlayedOut = nmoves;
 
 	if (maxPlayedOut > m_endgameMoves.size())
 		maxPlayedOut = m_endgameMoves.size();
 
 	playout.push_back(best);
 
-	unsigned int i = 0;
+	size_t i = 0;
 	const EndgameMoveList::const_iterator end = m_endgameMoves.end();
 	for (EndgameMoveList::const_iterator it = m_endgameMoves.begin(); (it != end) && (i < maxPlayedOut); ++it)
 	{
